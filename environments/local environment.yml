@@ -1,0 +1,6 @@
+name: local environment
+variables:
+  - name: BASE_URL
+    value: http://localhost:9800/api/v1
+  - secret: true
+    name: accessToken

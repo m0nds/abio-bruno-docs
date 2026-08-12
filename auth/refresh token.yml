@@ -1,0 +1,91 @@
+info:
+  name: refresh token
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: "{{BASE_URL}}/auth/refresh"
+  body:
+    type: json
+    data: |-
+      {
+        "refreshToken": "b370d8ea0f8f61f060af46e168abc0822f51dd4906ce6e5a446be42d72455641ae61ec1463f7df2b"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: success
+    request:
+      url: "{{BASE_URL}}/auth/refresh"
+      method: POST
+      body:
+        type: json
+        data: |-
+          {
+            "refreshToken": "b370d8ea0f8f61f060af46e168abc0822f51dd4906ce6e5a446be42d72455641ae61ec1463f7df2b"
+          }
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: vary
+          value: Origin
+        - name: access-control-allow-credentials
+          value: "true"
+        - name: content-security-policy
+          value: "default-src 'self';base-uri 'self';font-src 'self' https: data:;form-action 'self';frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self' https: 'unsafe-inline';upgrade-insecure-requests"
+        - name: cross-origin-opener-policy
+          value: same-origin
+        - name: cross-origin-resource-policy
+          value: same-origin
+        - name: origin-agent-cluster
+          value: ?1
+        - name: referrer-policy
+          value: no-referrer
+        - name: strict-transport-security
+          value: max-age=31536000; includeSubDomains
+        - name: x-content-type-options
+          value: nosniff
+        - name: x-dns-prefetch-control
+          value: off
+        - name: x-download-options
+          value: noopen
+        - name: x-frame-options
+          value: SAMEORIGIN
+        - name: x-permitted-cross-domain-policies
+          value: none
+        - name: x-xss-protection
+          value: "0"
+        - name: set-cookie
+          value: access=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6ImVlZWZjZjM4LWRkYmYtNDlkNC1hZWYzLTFhN2IzZTk5YzAzZCIsInR5cCI6ImFjY2VzcyIsImlhdCI6MTc4NjU2NjYyNSwiZXhwIjoxNzg2NTY3NTI1fQ.h0w8mc2uFXSyUaiJjcz3LgyC5Xz-j1X_2FHQGo8p3xU; Max-Age=900; Domain=localhost; Path=/; Expires=Wed, 12 Aug 2026 20:45:25 GMT; HttpOnly; SameSite=Lax,refresh=edf683592b2739c8050cd2c619bb3717e2bccab2fddfca0da5820e9a1d4ac11b8744f46a9b2945be; Max-Age=604800; Domain=localhost; Path=/api/v1/auth; Expires=Wed, 19 Aug 2026 20:30:25 GMT; HttpOnly; SameSite=Lax,logged_in=true; Max-Age=900; Domain=localhost; Path=/; Expires=Wed, 12 Aug 2026 20:45:25 GMT; SameSite=Lax
+        - name: content-type
+          value: application/json; charset=utf-8
+        - name: content-length
+          value: "405"
+        - name: etag
+          value: W/"195-z+j+7Yj+wJ524yXGPewaQ1XZ/tU"
+        - name: date
+          value: Wed, 12 Aug 2026 20:30:25 GMT
+        - name: connection
+          value: keep-alive
+        - name: keep-alive
+          value: timeout=5
+      body:
+        type: json
+        data: |-
+          {
+            "message": "Token refreshed successfully",
+            "success": true,
+            "data": {
+              "accessToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6ImVlZWZjZjM4LWRkYmYtNDlkNC1hZWYzLTFhN2IzZTk5YzAzZCIsInR5cCI6ImFjY2VzcyIsImlhdCI6MTc4NjU2NjYyNSwiZXhwIjoxNzg2NTY3NTI1fQ.h0w8mc2uFXSyUaiJjcz3LgyC5Xz-j1X_2FHQGo8p3xU",
+              "refreshToken": "edf683592b2739c8050cd2c619bb3717e2bccab2fddfca0da5820e9a1d4ac11b8744f46a9b2945be"
+            },
+            "statusCode": 200
+          }

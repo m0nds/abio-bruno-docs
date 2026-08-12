@@ -1,0 +1,19 @@
+info:
+  name: public link tracking
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "{{BASE_URL}}/public/links/:id/click"
+  params:
+    - name: id
+      value: 243cbf00-2b27-4a01-bad6-7a564a9a10a7
+      type: path
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

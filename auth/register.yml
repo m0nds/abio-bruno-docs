@@ -1,0 +1,158 @@
+info:
+  name: register
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "{{BASE_URL}}/auth/signup"
+  body:
+    type: json
+    data: |-
+      {
+        "name": "Alan Lace",
+        "email": "elegbede.raymond@gmail.com",
+        "password": "P@$$w0rd",
+        "passwordConfirm": "P@$$w0rd"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: already exists
+    request:
+      url: "{{BASE_URL}}/auth/signup"
+      method: POST
+      body:
+        type: json
+        data: |-
+          {
+            "name": "Ada Lovelace",
+            "email": "elegbede.raymond@gmail.com",
+            "password": "P@$$w0rd",
+            "passwordConfirm": "P@$$w0rd"
+          }
+    response:
+      status: 409
+      statusText: Conflict
+      headers:
+        - name: vary
+          value: Origin
+        - name: access-control-allow-credentials
+          value: "true"
+        - name: content-security-policy
+          value: "default-src 'self';base-uri 'self';font-src 'self' https: data:;form-action 'self';frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self' https: 'unsafe-inline';upgrade-insecure-requests"
+        - name: cross-origin-opener-policy
+          value: same-origin
+        - name: cross-origin-resource-policy
+          value: same-origin
+        - name: origin-agent-cluster
+          value: ?1
+        - name: referrer-policy
+          value: no-referrer
+        - name: strict-transport-security
+          value: max-age=31536000; includeSubDomains
+        - name: x-content-type-options
+          value: nosniff
+        - name: x-dns-prefetch-control
+          value: off
+        - name: x-download-options
+          value: noopen
+        - name: x-frame-options
+          value: SAMEORIGIN
+        - name: x-permitted-cross-domain-policies
+          value: none
+        - name: x-xss-protection
+          value: "0"
+        - name: content-type
+          value: application/json; charset=utf-8
+        - name: content-length
+          value: "97"
+        - name: etag
+          value: W/"61-bJWqzHjIJ2Urf5xx6cb5W4RYhqs"
+        - name: date
+          value: Tue, 11 Aug 2026 22:26:28 GMT
+        - name: connection
+          value: keep-alive
+        - name: keep-alive
+          value: timeout=5
+      body:
+        type: json
+        data: |-
+          {
+            "success": false,
+            "message": "A user with this email already exists.",
+            "data": null,
+            "statusCode": 409
+          }
+  - name: successful
+    request:
+      url: "{{BASE_URL}}/auth/signup"
+      method: POST
+      body:
+        type: json
+        data: |-
+          {
+            "name": "Alan Lace",
+            "email": "elegbede.raymond@gmail.com",
+            "password": "P@$$w0rd",
+            "passwordConfirm": "P@$$w0rd"
+          }
+    response:
+      status: 201
+      statusText: Created
+      headers:
+        - name: vary
+          value: Origin
+        - name: access-control-allow-credentials
+          value: "true"
+        - name: content-security-policy
+          value: "default-src 'self';base-uri 'self';font-src 'self' https: data:;form-action 'self';frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self' https: 'unsafe-inline';upgrade-insecure-requests"
+        - name: cross-origin-opener-policy
+          value: same-origin
+        - name: cross-origin-resource-policy
+          value: same-origin
+        - name: origin-agent-cluster
+          value: ?1
+        - name: referrer-policy
+          value: no-referrer
+        - name: strict-transport-security
+          value: max-age=31536000; includeSubDomains
+        - name: x-content-type-options
+          value: nosniff
+        - name: x-dns-prefetch-control
+          value: off
+        - name: x-download-options
+          value: noopen
+        - name: x-frame-options
+          value: SAMEORIGIN
+        - name: x-permitted-cross-domain-policies
+          value: none
+        - name: x-xss-protection
+          value: "0"
+        - name: content-type
+          value: application/json; charset=utf-8
+        - name: content-length
+          value: "132"
+        - name: etag
+          value: W/"84-6TL+I2twQNBbqXIl9CsJPD4YZ6o"
+        - name: date
+          value: Tue, 11 Aug 2026 22:54:38 GMT
+        - name: connection
+          value: keep-alive
+        - name: keep-alive
+          value: timeout=5
+      body:
+        type: json
+        data: |-
+          {
+            "success": true,
+            "message": "User created successfully. Please check your email to verify your account.",
+            "data": null,
+            "statusCode": 201
+          }

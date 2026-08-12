@@ -1,0 +1,121 @@
+info:
+  name: login
+  type: http
+  seq: 7
+
+http:
+  method: POST
+  url: "{{BASE_URL}}/auth/login"
+  body:
+    type: json
+    data: |
+      {
+        "email": "elegbede.raymond+1@gmail.com",
+        "password": "P@$$w0rd"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: success
+    request:
+      url: "{{BASE_URL}}/auth/login"
+      method: POST
+      body:
+        type: json
+        data: |
+          {
+            "email": "elegbede.raymond+1@gmail.com",
+            "password": "Passw0rd!"
+          }
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: vary
+          value: Origin
+        - name: access-control-allow-credentials
+          value: "true"
+        - name: content-security-policy
+          value: "default-src 'self';base-uri 'self';font-src 'self' https: data:;form-action 'self';frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self' https: 'unsafe-inline';upgrade-insecure-requests"
+        - name: cross-origin-opener-policy
+          value: same-origin
+        - name: cross-origin-resource-policy
+          value: same-origin
+        - name: origin-agent-cluster
+          value: ?1
+        - name: referrer-policy
+          value: no-referrer
+        - name: strict-transport-security
+          value: max-age=31536000; includeSubDomains
+        - name: x-content-type-options
+          value: nosniff
+        - name: x-dns-prefetch-control
+          value: off
+        - name: x-download-options
+          value: noopen
+        - name: x-frame-options
+          value: SAMEORIGIN
+        - name: x-permitted-cross-domain-policies
+          value: none
+        - name: x-xss-protection
+          value: "0"
+        - name: ratelimit-policy
+          value: 10;w=900
+        - name: ratelimit-limit
+          value: "10"
+        - name: ratelimit-remaining
+          value: "8"
+        - name: ratelimit-reset
+          value: "895"
+        - name: set-cookie
+          value: access=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6ImVlZWZjZjM4LWRkYmYtNDlkNC1hZWYzLTFhN2IzZTk5YzAzZCIsInR5cCI6ImFjY2VzcyIsImlhdCI6MTc4NjU2NjEzMCwiZXhwIjoxNzg2NTY3MDMwfQ.N1nPybaqK8JZb1ZEAXqksQRrRR4eVVsMoKiSPbYdyQg; Max-Age=900; Domain=localhost; Path=/; Expires=Wed, 12 Aug 2026 20:37:10 GMT; HttpOnly; SameSite=Lax,refresh=8584cddf60a9baf9472ab278ce24bc580f761e0e27799f5dadf5df9501b76a142c4984acc9f0bc96; Max-Age=604800; Domain=localhost; Path=/api/v1/auth; Expires=Wed, 19 Aug 2026 20:22:10 GMT; HttpOnly; SameSite=Lax,logged_in=true; Max-Age=900; Domain=localhost; Path=/; Expires=Wed, 12 Aug 2026 20:37:10 GMT; SameSite=Lax
+        - name: content-type
+          value: application/json; charset=utf-8
+        - name: content-length
+          value: "846"
+        - name: etag
+          value: W/"34e-2iPbD1U6qbl29bxwAnB6KSVAxWU"
+        - name: date
+          value: Wed, 12 Aug 2026 20:22:10 GMT
+        - name: connection
+          value: keep-alive
+        - name: keep-alive
+          value: timeout=5
+      body:
+        type: json
+        data: |-
+          {
+            "message": "Logged in successfully",
+            "success": true,
+            "data": {
+              "user": {
+                "id": "eeefcf38-ddbf-49d4-aef3-1a7b3e99c03d",
+                "name": "Alan Lace",
+                "email": "elegbede.raymond+1@gmail.com",
+                "active": true,
+                "isEmailVerified": true,
+                "createdAt": "2026-08-12T20:01:18.854Z",
+                "updatedAt": "2026-08-12T20:18:37.116Z",
+                "profile": {
+                  "id": "6f840131-7383-45b1-823f-4357773b7d37",
+                  "createdAt": "2026-08-12T20:01:18.854Z",
+                  "updatedAt": "2026-08-12T20:01:18.854Z",
+                  "avatarUrl": null,
+                  "bio": null,
+                  "goals": [],
+                  "isPublic": true,
+                  "location": null,
+                  "username": null
+                }
+              },
+              "accessToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6ImVlZWZjZjM4LWRkYmYtNDlkNC1hZWYzLTFhN2IzZTk5YzAzZCIsInR5cCI6ImFjY2VzcyIsImlhdCI6MTc4NjU2NjEzMCwiZXhwIjoxNzg2NTY3MDMwfQ.N1nPybaqK8JZb1ZEAXqksQRrRR4eVVsMoKiSPbYdyQg",
+              "refreshToken": "8584cddf60a9baf9472ab278ce24bc580f761e0e27799f5dadf5df9501b76a142c4984acc9f0bc96"
+            },
+            "statusCode": 200
+          }

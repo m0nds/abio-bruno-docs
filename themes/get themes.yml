@@ -1,0 +1,147 @@
+info:
+  name: get themes
+  type: http
+  seq: 2
+
+http:
+  method: GET
+  url: "{{BASE_URL}}/themes"
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: success
+    request:
+      url: "{{BASE_URL}}/themes"
+      method: GET
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: vary
+          value: Origin
+        - name: access-control-allow-credentials
+          value: "true"
+        - name: content-security-policy
+          value: "default-src 'self';base-uri 'self';font-src 'self' https: data:;form-action 'self';frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self' https: 'unsafe-inline';upgrade-insecure-requests"
+        - name: cross-origin-opener-policy
+          value: same-origin
+        - name: cross-origin-resource-policy
+          value: same-origin
+        - name: origin-agent-cluster
+          value: ?1
+        - name: referrer-policy
+          value: no-referrer
+        - name: strict-transport-security
+          value: max-age=31536000; includeSubDomains
+        - name: x-content-type-options
+          value: nosniff
+        - name: x-dns-prefetch-control
+          value: off
+        - name: x-download-options
+          value: noopen
+        - name: x-frame-options
+          value: SAMEORIGIN
+        - name: x-permitted-cross-domain-policies
+          value: none
+        - name: x-xss-protection
+          value: "0"
+        - name: content-type
+          value: application/json; charset=utf-8
+        - name: content-length
+          value: "1274"
+        - name: etag
+          value: W/"4fa-1yTRlDQItXJwQO7Sqjo5lPDi6yQ"
+        - name: date
+          value: Wed, 12 Aug 2026 23:15:51 GMT
+        - name: connection
+          value: keep-alive
+        - name: keep-alive
+          value: timeout=5
+      body:
+        type: json
+        data: |-
+          {
+            "success": true,
+            "message": "",
+            "data": [
+              {
+                "id": "dead6b2c-3ea9-4b2f-84e5-6a34db03b3f2",
+                "name": "Midnight",
+                "active": true,
+                "font_config": {
+                  "name": "Inter",
+                  "fillColor": "#111111"
+                },
+                "corner_config": {
+                  "type": "round"
+                },
+                "wallpaper_config": {
+                  "type": "solid",
+                  "backgroundColor": "#0a0a0a"
+                },
+                "createdAt": "2026-08-12T23:15:26.682Z",
+                "updatedAt": "2026-08-12T23:15:26.682Z"
+              },
+              {
+                "id": "a61d99ac-47a5-489b-a1c1-6e9896dbf003",
+                "name": "Sunrise",
+                "active": true,
+                "font_config": {
+                  "name": "Inter",
+                  "fillColor": "#3b2110"
+                },
+                "corner_config": {
+                  "type": "curved"
+                },
+                "wallpaper_config": {
+                  "type": "solid",
+                  "backgroundColor": "#fff7ed"
+                },
+                "createdAt": "2026-08-12T23:15:26.682Z",
+                "updatedAt": "2026-08-12T23:15:26.682Z"
+              },
+              {
+                "id": "ee60f0f0-8736-4698-af52-6f0cc3b29b28",
+                "name": "Ocean",
+                "active": true,
+                "font_config": {
+                  "name": "Inter",
+                  "fillColor": "#0c4a6e"
+                },
+                "corner_config": {
+                  "type": "round"
+                },
+                "wallpaper_config": {
+                  "type": "solid",
+                  "backgroundColor": "#e0f2fe"
+                },
+                "createdAt": "2026-08-12T23:15:26.682Z",
+                "updatedAt": "2026-08-12T23:15:26.682Z"
+              },
+              {
+                "id": "47b463e2-ee5d-4b98-ac2a-9a22fd5830af",
+                "name": "Forest",
+                "active": true,
+                "font_config": {
+                  "name": "Inter",
+                  "fillColor": "#14532d"
+                },
+                "corner_config": {
+                  "type": "sharp"
+                },
+                "wallpaper_config": {
+                  "type": "solid",
+                  "backgroundColor": "#ecfdf5"
+                },
+                "createdAt": "2026-08-12T23:15:26.682Z",
+                "updatedAt": "2026-08-12T23:15:26.682Z"
+              }
+            ],
+            "statusCode": 200
+          }
